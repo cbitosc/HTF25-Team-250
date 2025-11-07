@@ -1,0 +1,41 @@
+/* Theme Variables - Dark Theme Only */
+:root {
+  --bg-primary: #0a0e27;
+  --bg-secondary: #1a1f3a;
+  --bg-tertiary: #2a3f5f;
+  --text-primary: #ffffff;
+  --text-secondary: #8b9dc3;
+  --text-tertiary: #5a6a8a;
+  --border-color: #2a3f5f;
+  --accent-primary: #4facfe;
+  --accent-secondary: #00f2fe;
+  --success: #00ff88;
+  --warning: #ffa500;
+  --error: #ff4444;
+  --info: #4facfe;
+  --surface: rgba(26, 31, 58, 0.8);
+  --overlay: rgba(10, 14, 39, 0.95);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}

@@ -1,0 +1,387 @@
+/* Map Component Styles */
+.map-wrapper {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+/* Leaflet Map Overrides */
+.leaflet-container {
+  background: #0a0e27;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(15, 22, 40, 0.95);
+  color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  border: 1px solid #2a3f5f;
+}
+
+.leaflet-popup-tip {
+  background: rgba(15, 22, 40, 0.95);
+}
+
+.custom-popup {
+  padding: 0.5rem;
+}
+
+.custom-popup h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  color: #4facfe;
+}
+
+.custom-popup p {
+  margin: 0.3rem 0;
+  font-size: 0.85rem;
+  color: #ddd;
+}
+
+.custom-popup strong {
+  color: #4facfe;
+  font-weight: 600;
+}
+
+/* Map Legend - Collapsible */
+.map-legend {
+  position: absolute;
+  bottom: 80px; /* Positioned above collapsed analytics panel (50px + 30px margin) */
+  right: 20px;
+  background: rgba(15, 22, 40, 0.95);
+  border-radius: 8px;
+  border: 1px solid #2a3f5f;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  min-width: 200px;
+  transition: all 0.3s ease;
+}
+
+.map-legend.collapsed {
+  min-width: auto;
+}
+
+.legend-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 8px 8px 0 0;
+  transition: background 0.2s;
+}
+
+.legend-header:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.map-legend h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #4facfe;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.legend-toggle {
+  background: none;
+  border: none;
+  color: #4facfe;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+
+.legend-toggle:hover {
+  transform: scale(1.1);
+}
+
+.legend-content {
+  padding: 0 1rem 1rem 1rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+  color: #ddd;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.legend-icon {
+  font-size: 1.2rem;
+  width: 20px;
+  text-align: center;
+}
+
+/* Map Info Overlay */
+.map-info {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(15, 22, 40, 0.95);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #2a3f5f;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.map-info h4 {
+  margin: 0 0 0.3rem 0;
+  font-size: 1.1rem;
+  color: #4facfe;
+  font-weight: 600;
+}
+
+.map-info p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #8b9dc3;
+}
+
+/* Leaflet Control Overrides */
+.leaflet-control-zoom a {
+  background: rgba(15, 22, 40, 0.9);
+  color: #4facfe;
+  border: 1px solid #2a3f5f;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(79, 172, 254, 0.2);
+  color: #fff;
+}
+
+.leaflet-bar {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Custom Bus Marker */
+.custom-bus-icon {
+  background: none;
+  border: none;
+}
+
+.bus-marker {
+  font-size: 24px;
+  text-align: center;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  animation: busFloat 2s ease-in-out infinite;
+}
+
+/* First Responder Markers */
+.custom-responder-icon {
+  background: none;
+  border: none;
+}
+
+.responder-marker {
+  font-size: 26px;
+  text-align: center;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Hotspot Marker Styles */
+.custom-hotspot-icon {
+  background: none;
+  border: none;
+}
+
+.hotspot-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 69, 58, 0.7), rgba(255, 69, 58, 0) 70%);
+}
+
+.hotspot-pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(255, 69, 58, 0.4);
+  animation: hotspotPulse 2s ease-out infinite;
+}
+
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.hotspot-icon {
+  font-size: 24px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+/* Hotspot Popup Styles */
+.hotspot-popup {
+  min-width: 200px;
+}
+
+.hotspot-popup h3 {
+  color: #ff453a;
+  margin-bottom: 10px;
+}
+
+.hotspot-popup .intensity-critical {
+  color: #ff453a;
+  font-weight: bold;
+}
+
+.hotspot-popup .intensity-high {
+  color: #ff9500;
+  font-weight: bold;
+}
+
+.hotspot-popup .intensity-moderate {
+  color: #ffd60a;
+  font-weight: bold;
+}
+
+.hotspot-warning {
+  margin-top: 8px;
+  padding: 6px 8px;
+  background: rgba(255, 69, 58, 0.1);
+  border-left: 3px solid #ff453a;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+@keyframes busFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.bus-update-time {
+  font-size: 0.75rem;
+  color: #8b9dc3;
+  margin-top: 0.3rem;
+}
+
+/* Heatmap Gradient Legend */
+.heatmap-gradient {
+  width: 60px !important;
+  height: 20px;
+  background: linear-gradient(to right, green, yellow, orange, red);
+  border-radius: 3px;
+}
+
+/* Crowd Phase Status Badge */
+.phase-badge {
+  position: absolute;
+  bottom: 40px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.5rem;
+  background: rgba(0, 0, 0, 0.85);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  animation: fadeInScale 0.4s ease-out;
+  border: 2px solid;
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.phase-badge.phase-building {
+  border-color: #ffa500;
+  background: linear-gradient(135deg, rgba(255, 165, 0, 0.2), rgba(0, 0, 0, 0.9));
+}
+
+.phase-badge.phase-peak {
+  border-color: #ff4444;
+  background: linear-gradient(135deg, rgba(255, 68, 68, 0.3), rgba(0, 0, 0, 0.9));
+  animation: fadeInScale 0.4s ease-out, pulseBadge 2s ease-in-out infinite;
+}
+
+.phase-badge.phase-dispersing {
+  border-color: #4facfe;
+  background: linear-gradient(135deg, rgba(79, 172, 254, 0.2), rgba(0, 0, 0, 0.9));
+}
+
+.phase-badge.phase-low {
+  border-color: #00ff88;
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 0, 0, 0.9));
+}
+
+@keyframes pulseBadge {
+  0%, 100% { 
+    box-shadow: 0 8px 25px rgba(255, 68, 68, 0.4);
+  }
+  50% { 
+    box-shadow: 0 8px 35px rgba(255, 68, 68, 0.8);
+  }
+}
+
+.phase-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.phase-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.phase-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+}
+
+.phase-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
